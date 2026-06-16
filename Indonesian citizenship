@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Citizenship, Rights & the State — Educational Video</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #0D1B2A;
+    --indigo: #1B3A6B;
+    --gold:   #C9A84C;
+    --cream:  #F5F0E8;
+    --red:    #C0392B;
+    --green:  #1A6B4A;
+    --light:  #E8EDF5;
+    --white:  #FFFFFF;
+    --text:   #1A1A2E;
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--navy);
+    font-family: 'Inter', sans-serif;
+    color: var(--white);
+    overflow: hidden;
+  }
+
+  /* ── SLIDE WRAPPER ── */
+  #stage {
+    width: 100vw; height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    padding: 60px;
+    opacity: 0;
+    transform: translateX(80px);
+    transition: opacity .6s ease, transform .6s ease;
+    pointer-events: none;
+    text-align: center;
+  }
+  .slide.active {
+    opacity: 1; transform: translateX(0);
+    pointer-events: auto;
+  }
+  .slide.exit {
+    opacity: 0; transform: translateX(-80px);
+  }
+
+  /* ── BACKGROUNDS ── */
+  .bg-navy   { background: var(--navy); }
+  .bg-indigo { background: var(--indigo); }
+  .bg-gold   { background: linear-gradient(135deg, #8B6914 0%, #C9A84C 60%, #F0D080 100%); color: var(--navy); }
+  .bg-dark   { background: #0A1520; }
+  .bg-green  { background: linear-gradient(135deg, #0D3B26 0%, #1A6B4A 100%); }
+  .bg-red    { background: linear-gradient(135deg, #6B0A0A 0%, #C0392B 100%); }
+  .bg-split  { background: linear-gradient(160deg, var(--navy) 55%, var(--indigo) 55%); }
+
+  /* ── DECORATIVE ELEMENTS ── */
+  .globe {
+    font-size: 120px;
+    line-height: 1;
+    margin-bottom: 24px;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+  .tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border: 1px solid currentColor;
+    padding: 5px 14px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+    opacity: .75;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.08;
+    margin-bottom: 20px;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4.5vw, 54px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(16px, 2.5vw, 24px);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  p, li {
+    font-size: clamp(14px, 1.8vw, 19px);
+    line-height: 1.65;
+    font-weight: 300;
+    max-width: 780px;
+  }
+  .lead { font-size: clamp(16px, 2.2vw, 22px); font-weight: 400; max-width: 820px; }
+
+  .gold-line {
+    width: 64px; height: 3px;
+    background: var(--gold);
+    margin: 18px auto;
+    border-radius: 2px;
+  }
+
+  /* ── CARDS ── */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 960px;
+    margin-top: 28px;
+  }
+  .card {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 12px;
+    padding: 24px 20px;
+    text-align: left;
+    backdrop-filter: blur(6px);
+  }
+  .card .icon { font-size: 36px; margin-bottom: 12px; }
+  .card h3 { font-size: 15px; color: var(--gold); margin-bottom: 8px; }
+  .card p { font-size: 13px; font-weight: 300; line-height: 1.55; max-width: 100%; }
+
+  /* ── TABLE-STYLE TWO-COL ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    max-width: 920px;
+    width: 100%;
+    margin-top: 28px;
+    text-align: left;
+  }
+  .col-box {
+    background: rgba(255,255,255,.07);
+    border-radius: 14px;
+    padding: 28px 24px;
+    border-top: 3px solid var(--gold);
+  }
+  .col-box h3 { color: var(--gold); font-size: 15px; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 14px; }
+  .col-box ul { list-style: none; padding: 0; }
+  .col-box ul li { font-size: 14px; font-weight: 300; line-height: 1.6; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+  .col-box ul li::before { content: '›  '; color: var(--gold); font-weight: 700; }
+
+  /* ── CONSTITUTION QUOTE ── */
+  .quote-block {
+    background: rgba(201,168,76,.1);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 12px 12px 0;
+    padding: 22px 28px;
+    max-width: 780px;
+    text-align: left;
+    margin: 24px auto;
+  }
+  .quote-block p { font-size: 15px; font-style: italic; line-height: 1.7; }
+  .quote-block span { display: block; font-size: 12px; font-style: normal; font-family: 'JetBrains Mono', monospace; color: var(--gold); margin-top: 10px; }
+
+  /* ── PILLS ── */
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 24px; }
+  .pill {
+    background: rgba(201,168,76,.18);
+    border: 1px solid rgba(201,168,76,.4);
+    color: var(--gold);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* ── INFOGRAPHIC ROW ── */
+  .steps {
+    display: flex;
+    gap: 0;
+    max-width: 900px;
+    width: 100%;
+    margin-top: 32px;
+    align-items: stretch;
+  }
+  .step {
+    flex: 1;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    padding: 22px 16px;
+    position: relative;
+    text-align: center;
+  }
+  .step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: var(--gold);
+    z-index: 2;
+  }
+  .step:first-child { border-radius: 12px 0 0 12px; }
+  .step:last-child  { border-radius: 0 12px 12px 0; }
+  .step .num { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--gold); font-weight: 900; }
+  .step p { font-size: 13px; margin-top: 8px; max-width: 100%; }
+
+  /* ── HIGHLIGHT STAT ── */
+  .stat-row { display: flex; gap: 32px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat .big { font-family: 'Playfair Display', serif; font-size: clamp(40px,6vw,72px); font-weight: 900; color: var(--gold); line-height: 1; }
+  .stat .label { font-size: 13px; font-weight: 300; margin-top: 6px; opacity: .8; }
+
+  /* ── CONTROLS ── */
+  #controls {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(0,0,0,.55);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 100px;
+    padding: 10px 24px;
+    z-index: 999;
+  }
+  #controls button {
+    background: none;
+    border: none;
+    color: var(--white);
+    cursor: pointer;
+    font-size: 18px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: background .2s;
+  }
+  #controls button:hover { background: rgba(255,255,255,.15); }
+  #slide-counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: rgba(255,255,255,.6);
+    min-width: 60px;
+    text-align: center;
+  }
+
+  /* ── PROGRESS BAR ── */
+  #progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: var(--gold);
+    transition: width .4s ease;
+    z-index: 999;
+  }
+
+  /* ── SCRIPT PANEL ── */
+  #script-panel {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,.8);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(201,168,76,.3);
+    border-radius: 12px;
+    padding: 16px 24px;
+    max-width: 720px;
+    width: calc(100vw - 48px);
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(255,255,255,.85);
+    display: none;
+    z-index: 998;
+  }
+  #script-panel strong { color: var(--gold); display: block; margin-bottom: 6px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+  #script-toggle {
+    background: rgba(201,168,76,.2);
+    border: 1px solid rgba(201,168,76,.4);
+    color: var(--gold);
+    font-size: 12px;
+  }
+  #script-toggle:hover { background: rgba(201,168,76,.35) !important; }
+
+  /* ── SLIDE-SPECIFIC ── */
+  .flag-row { display: flex; gap: 14px; justify-content: center; margin: 20px 0; font-size: 48px; }
+  .callout {
+    background: rgba(201,168,76,.15);
+    border: 1px solid rgba(201,168,76,.35);
+    border-radius: 10px;
+    padding: 20px 28px;
+    max-width: 700px;
+    margin: 20px auto;
+  }
+  .callout p { font-size: 16px; font-weight: 400; }
+
+  .timeline { max-width: 720px; width: 100%; margin-top: 28px; text-align: left; }
+  .tl-item { display: flex; gap: 18px; margin-bottom: 18px; align-items: flex-start; }
+  .tl-dot { width: 36px; height: 36px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .tl-text h3 { font-size: 15px; color: var(--gold); margin-bottom: 4px; }
+  .tl-text p { font-size: 13px; max-width: 100%; }
+
+  @media (max-width: 640px) {
+    .two-col { grid-template-columns: 1fr; }
+    .steps { flex-direction: column; }
+    .step::after { display: none; }
+    .step:first-child,.step:last-child { border-radius: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="stage">
+
+  <!-- ═══════════════════════════════════════════
+       SLIDE 1 — TITLE
+  ═══════════════════════════════════════════ -->
+  <section class="slide bg-navy active" data-script="Welcome to this educational video. Today, we explore one of the most fundamental concepts in civics — what it means to be a citizen, what rights and responsibilities come with that identity, and how the state serves its people. Whether you are from Indonesia, Sierra Leone, or anywhere in the world, these principles shape your daily life.">
+    <div class="globe">🌏</div>
+    <div class="tag">Civics Education · PKn</div>
+    <h1>Citizenship, Rights<br>&amp; the State</h1>
+    <div class="gold-line"></div>
+    <p class="lead">Understanding who we are as citizens, what we owe our nation, and what our nation owes us.</p>
+    <div class="flag-row">🇮🇩 🤝 🌐</div>
+    <div class="pills">
+      <span class="pill">Definition of Citizenship</span>
+      <span class="pill">Rights &amp; Responsibilities</span>
+      <span class="pill">Functions of the State</span>
+      <span class="pill">Nation-Building</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SLIDE 2 — WHAT IS CITIZENSHIP?
+  ═══════════════════════════════════════════ -->
+  <section class="slide bg-indigo" data-script="So, what exactly is citizenship? Citizenship is a legal and social relationship between an individual and a state. It means you are formally recognized as a member of a country — and with that membership come both protections and duties. A citizen is not just someone who lives inside a country's borders. A citizen is someone who belongs to that country — by birth, descent, or naturalization — and is bound to it by rights, responsibilities, and loyalty.">
+    <div class="tag">Section 1 · Introduction</div>
+    <h2>What Is Citizenship?</h2>
+    <div class="gold-line"></div>
+    <p class="lead" style="margin-bottom:28px;">Citizenship is the <strong>legal bond</strong> between a person and a state — granting rights, imposing responsibilities, and forming the foundation of national identity.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="icon">👤</div>
+        <h3>Who Is a Citizen?</h3>
+        <p>A person legally recognized as a member of a state — by birth (jus soli), descent (jus sanguinis), or naturalization.</p>
+      </div>
+      <div class="card">
+        <div class="icon">⚖️</div>
+        <h3>Legal Status</h3>
+        <p>Citizenship grants legal identity, protection under national law, and the right to participate in governance.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🤝</div>
+        <h3>Social Contract</h3>
+        <p>Citizens and the state enter a mutual agreement: the state protects; the citizen contributes and obeys just laws.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SLIDE 3 — CONSTITUTIONAL BASIS
+  ═══════════════════════════════════════════ -->
+  <section class="slide bg-dark" data-script="Citizenship is not just a concept — it is embedded in constitutions. Indonesia's 1945 Constitution, or the UUD 1945, is one of the most important documents in this region. It defines who Indonesian citizens are, and guarantees their fundamental rights. Article 26 states that citizens are native Indonesians and foreigners who have been naturalized by law. Article 27 asserts that all citizens are equal before the law and entitled to a decent livelihood. Article 28 guarantees freedom of expression, assembly, and association. These are not just words on paper. They are the legal promises a nation makes to its people.">
+    <div class="tag">Section 1 · Constitutional Basis</div>
+    <h2>Citizenship in the<br>Indonesian Constitution</h2>
+    <div class="gold-line"></div>
+
+    <div class="quote-block">
+      <p>"Segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan dan wajib menjunjung hukum dan pemerintahan itu dengan tidak ada kecualinya."</p>
+      <span>— UUD 1945, Article 27 (1) · All citizens are equal before the law and government, without exception.</span>
+    </div>
+
+    <div class="two-col" style="margin-top:20px;">
+      <div class="col-box">
+        <h3>🇮🇩 Key Articles</h3>
+        <ul>
+          <li>Art. 26 — Who is a citizen?</li>
+          <li>Art. 27 — Equality before the law</li>
+          <li>Art. 28A–J — Human rights guarantees</li>
+          <li>Art. 30 — Defense of the state</li>
+          <li>Art. 31 — Right to education</li>
+        </ul>
+      </div>
+      <div class="col-box">
+        <h3>🌍 Universal Principles</h3>
+        <ul>
+          <li>UN Declaration of Human Rights (1948)</li>
+          <li>Right to life, liberty &amp; security</li>
+          <li>Freedom of thought &amp; expression</li>
+          <li>Right to participate in government</li>
+          <li>Right to education and work</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SLIDE 4 — RIGHTS OF CITIZENS
+  ═══════════════════════════════════════════ -->
+  <section class="slide bg-indigo" data-script="Citizens have rights — and understanding these rights is the first step to defending them. Rights fall into three broad categories. Civil and political rights protect individuals from abuse and allow participation in public life. Economic and social rights ensure basic welfare — education, health, work. Cultural rights protect identity, language, and heritage. In Indonesia, these rights are guaranteed under Chapter XA of the UUD 1945, Articles 28A through 28J. The state is constitutionally obligated to respect, protect, and fulfill these rights.">
+    <div class="tag">Section 1 · Rights</div>
+    <h2>Rights of Citizens</h2>
+    <div class="gold-line"></div>
+
+    <div class="cards" style="max-width:900px;">
+      <div class="card">
+        <div class="icon">🗳️</div>
+        <h3>Civil &amp; Political Rights</h3>
+        <p>Vote, stand for election, freedom of speech, right to a fair trial, freedom of religion, right to privacy.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🏥</div>
+        <h3>Economic &amp; Social Rights</h3>
+        <p>Access to education, healthcare, decent work, social security, and an adequate standard of living.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🎭</div>
+        <h3>Cultural Rights</h3>
+        <p>Right to participate in cultural life, use one's language, and have cultural identity respected.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🛡️</div>
+        <h3>Collective Rights</h3>
+        <p>Right to a clean environment, national development, peace, and self-determination as a people.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SLIDE 5 — RESPONSIBILITIES
+  ═══════════════════════════════════════════ -->
+  <section class="slide bg-split" data-script="Rights are only meaningful when paired with responsibilities. This is the social contract. The philosopher John Locke argued that citizens surrender some freedoms in exchange for the protection and order that the state provides. In return, citizens must contribute. In Indonesia, responsibilities include obeying the constitution and national laws, paying taxes, participating in national defense when called upon, respecting the rights of others, and actively contributing to social harmony and unity — the spirit of Bhinneka Tunggal Ika: Unity in Diversity.">
+    <div class="tag">Section 1 · Responsibilities</div>
+    <h2>Responsibilities of Citizens</h2>
+    <div class="gold-line"></div>
+
+    <div class="timeline" style="max-width:760px;">
+      <div class="tl-item">
+        <div class="tl-dot">📜</div>
+        <div class="tl-text"><h3>Obey the Law</h3><p>Respect the constitution, national legislation, and local regulations. Laws protect everyone equally.</p></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">💰</div>
+        <div class="tl-text"><h3>Pay Taxes</h3><p>Taxes fund schools, hospitals, roads, and public services. They are the citizen's financial contribution to the common good.</p></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">🗳️</div>
+        <div class="tl-text"><h3>Participate in Democracy</h3><p>Vote in elections, engage in public discourse, and hold leaders accountable.</p></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">🤲</div>
+        <div class="tl-text"><h3>Respect Others' Rights</h3><p>Honor the dignity, freedoms, and rights of every person — regardless of background, religion, or ethnicity.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SLIDE 6 — ROLE OF CITIZENS IN NATION-BUILDING
+  ═══════════════════════════════════════════ -->
+  <section class="slide bg-green" data-script="How do citizens actually build a nation? Nation-building is not just the government's job — it is everyone's job. When citizens vote, they shape leadership. When they respect each other's differences, they foster national unity. When they volunteer in communities, start businesses, or teach the next generation, they create the social fabric of a strong nation. Small daily actions matter enormously. Picking up litter, reporting corruption, respecting traffic rules, paying BPJS contributions, mentoring younger students — these are all acts of citizenship that, multiplied across millions of people, build a resilient and progressive nation.">
+    <div class="tag">Section 2 · Role of Citizens</div>
+    <h2>Citizens as<br>Nation-Builders</h2>
+    <div class="gold-line"></div>
+    <p class="lead" style="margin-bottom:28px;">Nation-building is a collective project. Every citizen plays a part.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <p>Vote &amp; Engage in Democracy</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <p>Foster Unity Across Diversity</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <p>Uphold &amp; Respect the Law</p>
+      </div>
+      <div class="step">
+        <div class="num">04</div>
+        <p>Contribute Skills &amp; Labor</p>
+      </div>
+      <div class="step">
+        <div class="num">05</div>
+        <p>Build Community &amp; Solidarity</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SLIDE 7 — DAILY ACTIONS OF RESPONSIBLE CITIZENS
+  ═══════════════════════════════════════════ -->
+  <section class="slide bg-navy" data-script="Let us make this concrete. What does responsible citizenship look like in daily life? It is the university student who attends campus elections. It is the commuter who does not cut the queue. It is the entrepreneur who pays taxes honestly. It is the neighbor who volunteers in gotong royong — the Indonesian tradition of communal cooperation. It is the social media user who checks facts before sharing. It is the young professional who mentors high school students from underprivileged areas. Each of these actions seems small alone — but together, they are the architecture of a healthy democracy.">
+    <div class="tag">Section 2 · Daily Citizenship</div>
+    <h2>Responsible Citizenship<br>in Everyday Life</h2>
+    <div class="gold-line"></div>
+
+    <div class="cards" style="max-width:900px;">
+      <div class="card">
+        <div class="icon">📢</div>
+        <h3>Civic Participation</h3>
+        <p>Voting, attending public hearings, signing petitions, engaging in community meetings and deliberations.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🌱</div>
+        <h3>Gotong Royong</h3>
+        <p>Indonesia's tradition of mutual cooperation — cleaning neighborhoods, helping flood victims, community projects.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📱</div>
+        <h3>Digital Responsibility</h3>
+        <p>Countering hoaxes, respecting others online, and using social media to spread factual, constructive information.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🎓</div>
+        <h3>Education &amp; Mentoring</h3>
+        <p>Learning, teaching, and investing in the next generation — the most durable form of nation-building.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SLIDE 8 — FUNCTIONS OF THE STATE
+  ═══════════════════════════════════════════ -->
+  <section class="slide bg-red" data-script="Now let us examine the other side of the relationship — the state. What are the primary functions of the state? The state has three core functions. First: security. The state must maintain order, protect citizens from threats — internal and external — through the military, police, and justice system. Second: welfare. The state must provide essential services — healthcare, education, social protection — so every citizen can live with dignity. Third: justice. The state must ensure equal treatment under the law, resolve disputes fairly, and protect human rights. These functions are not favors from the government — they are constitutional obligations.">
+    <div class="tag">Section 3 · Functions of the State</div>
+    <h2>What the State<br>Must Do</h2>
+    <div class="gold-line"></div>
+
+    <div class="stat-row">
+      <div class="stat">
+        <div class="big">⚔️</div>
+        <div class="label">Security &amp; Defense</div>
+      </div>
+      <div class="stat">
+        <div class="big">🏫</div>
+        <div class="label">Education &amp; Welfare</div>
+      </div>
+      <div class="stat">
+        <div class="big">⚖️</div>
+        <div class="label">Justice &amp; Law</div>
+      </div>
+      <div class="stat">
+        <div class="big">🌾</div>
+        <div class="label">Economic Stability</div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:32px;">
+      <p>The state exists <em>for the people</em>. Its authority is delegated by citizens and must be exercised in their interest — not the interest of those in power.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SLIDE 9 — STATE RESPONSE: COVID-19 CASE STUDY
+  ═══════════════════════════════════════════ -->
+  <section class="slide bg-dark" data-script="One of the clearest recent examples of the state's functions in action is the COVID-19 pandemic. When the pandemic hit Indonesia and the world, the state mobilized across all three functions simultaneously. For security and order: movement restrictions, PSBB and PPKM policies were implemented to protect public safety. For welfare: the government launched free vaccination programs, social assistance (bansos) for low-income families, and relief for small businesses. For justice and information: the government used emergency broadcasting, coordinated with health institutions, and enforced health protocols. Citizens who cooperated — wearing masks, getting vaccinated, staying home when sick — were practicing responsible citizenship. This is the social contract in action.">
+    <div class="tag">Section 3 · Case Study</div>
+    <h2>The State in Action:<br>COVID-19 Response</h2>
+    <div class="gold-line"></div>
+
+    <div class="two-col">
+      <div class="col-box">
+        <h3>🏛️ State Actions</h3>
+        <ul>
+          <li>PSBB &amp; PPKM mobility restrictions</li>
+          <li>Free national vaccination program</li>
+          <li>Social assistance (bansos) for 10M+ families</li>
+          <li>Emergency healthcare infrastructure</li>
+          <li>National economic stimulus packages</li>
+        </ul>
+      </div>
+      <div class="col-box">
+        <h3>👥 Citizen Actions</h3>
+        <ul>
+          <li>Obeying health protocols (3M)</li>
+          <li>Registering for vaccination</li>
+          <li>Supporting vulnerable neighbors</li>
+          <li>Adapting work and study to online</li>
+          <li>Spreading factual health information</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:20px; background:rgba(192,57,43,.15); border-color:rgba(192,57,43,.4);">
+      <p style="color:#F5B7B1;">The pandemic showed that <strong>strong governance + responsible citizens</strong> = national resilience. Neither alone is sufficient.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SLIDE 10 — THE STATE & GOVERNANCE STRUCTURE
+  ═══════════════════════════════════════════ -->
+  <section class="slide bg-indigo" data-script="Understanding the state also means understanding how it is organized. Modern democratic states are built on the principle of separation of powers — the Trias Politica, introduced by the philosopher Montesquieu. Power is divided into three branches. The legislative branch — the DPR and DPD in Indonesia — makes laws. The executive branch — the President and Cabinet — enforces and implements laws. The judicial branch — the Supreme Court and Constitutional Court — interprets laws and protects rights. This separation prevents any one person or group from holding all power, which is the foundation of democracy and the protection of citizen rights.">
+    <div class="tag">Section 3 · Governance</div>
+    <h2>How the State Is<br>Organized</h2>
+    <div class="gold-line"></div>
+    <p style="margin-bottom:24px; max-width:700px;">Democratic governance is built on the <em>Trias Politica</em> — the separation of powers — to prevent tyranny and protect citizens.</p>
+
+    <div class="steps" style="max-width:780px;">
+      <div class="step" style="background:rgba(201,168,76,.12); border-color:rgba(201,168,76,.3);">
+        <div class="num">🏛️</div>
+        <h3 style="color:var(--gold);font-size:14px;">Legislative</h3>
+        <p>DPR / DPD<br>Makes Laws</p>
+      </div>
+      <div class="step" style="background:rgba(26,107,74,.2); border-color:rgba(26,107,74,.4);">
+        <div class="num">🏢</div>
+        <h3 style="color:#4CAF50;font-size:14px;">Executive</h3>
+        <p>President / Cabinet<br>Enforces Laws</p>
+      </div>
+      <div class="step" style="background:rgba(192,57,43,.15); border-color:rgba(192,57,43,.3);">
+        <div class="num">⚖️</div>
+        <h3 style="color:#E74C3C;font-size:14px;">Judicial</h3>
+        <p>Courts / MK<br>Interprets Laws</p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:24px;">
+      <p>Citizens elect the legislature, which shapes the executive. Courts protect rights from both. <strong>You are the source of all three.</strong></p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SLIDE 11 — WHY THIS MATTERS
+  ═══════════════════════════════════════════ -->
+  <section class="slide bg-gold" data-script="Why does all of this matter? Understanding citizenship is not an academic exercise. It is survival knowledge. A citizen who does not know their rights cannot defend them when they are violated. A citizen who does not understand their responsibilities will take from the system without giving back. A citizen who does not understand the state cannot hold it accountable. History is full of nations where ignorance of civic principles led to authoritarianism, corruption, and collapse. And history is equally full of nations where an educated, engaged citizenry transformed poverty into prosperity, conflict into cooperation, and division into unity. You are that citizenry. Your awareness matters.">
+    <div class="tag" style="color:var(--navy); border-color:rgba(0,0,0,.3);">Section 4 · Reflection</div>
+    <h2 style="color:var(--navy);">Why Does This Matter?</h2>
+    <div class="gold-line" style="background:var(--navy);"></div>
+
+    <div class="cards" style="max-width:900px;">
+      <div class="card" style="background:rgba(0,0,0,.08); border-color:rgba(0,0,0,.15);">
+        <div class="icon">🔍</div>
+        <h3 style="color:var(--navy);">Know Your Rights</h3>
+        <p style="color:var(--navy);">You cannot defend what you do not know. Civic knowledge is self-protection.</p>
+      </div>
+      <div class="card" style="background:rgba(0,0,0,.08); border-color:rgba(0,0,0,.15);">
+        <div class="icon">🏗️</div>
+        <h3 style="color:var(--navy);">Build the Nation</h3>
+        <p style="color:var(--navy);">Nations are not built by leaders alone. They are built by millions of daily acts of responsible citizenship.</p>
+      </div>
+      <div class="card" style="background:rgba(0,0,0,.08); border-color:rgba(0,0,0,.15);">
+        <div class="icon">🔒</div>
+        <h3 style="color:var(--navy);">Hold Power Accountable</h3>
+        <p style="color:var(--navy);">Democracy requires informed citizens who question, debate, and demand accountability from their government.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SLIDE 12 — CALL TO ACTION & CLOSING
+  ═══════════════════════════════════════════ -->
+  <section class="slide bg-navy" data-script="So here is the call to action. You do not have to be a politician or a public official to contribute to your nation. You can start today. Study your country's constitution — know your rights chapter by chapter. Vote, when you are eligible, in every election — campus, local, and national. Speak up against injustice and misinformation. Practice gotong royong in your community. Pursue excellence in your field — as an engineer, educator, entrepreneur — because a nation's greatest asset is its people's skill and character. Bhinneka Tunggal Ika — Unity in Diversity — is not just Indonesia's motto. It is a blueprint for building any diverse, democratic society. You are part of this story. Make your chapter count.">
+    <div class="tag">Section 4 · Call to Action</div>
+    <h2>Your Role Starts Now</h2>
+    <div class="gold-line"></div>
+    <p class="lead" style="margin-bottom:32px;">Citizenship is not a passive status — it is an active commitment.</p>
+
+    <div class="two-col">
+      <div class="col-box">
+        <h3>🎯 What You Can Do Today</h3>
+        <ul>
+          <li>Read the Indonesian Constitution (UUD 1945)</li>
+          <li>Register and vote in elections</li>
+          <li>Fact-check before sharing online</li>
+          <li>Join or start a community initiative</li>
+          <li>Mentor and teach others</li>
+        </ul>
+      </div>
+      <div class="col-box">
+        <h3>🌟 What You Are Building</h3>
+        <ul>
+          <li>A nation grounded in justice and law</li>
+          <li>A society of mutual respect</li>
+          <li>Accountable, transparent governance</li>
+          <li>Sustainable development for all</li>
+          <li>A legacy for future generations</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:24px; text-align:center;">
+      <p style="font-size:18px; font-weight:500;">
+        "Bhinneka Tunggal Ika" — <em>Unity in Diversity</em><br>
+        <span style="font-size:14px; opacity:.75;">Your citizenship is the thread that holds the tapestry together.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SLIDE 13 — END CARD
+  ═══════════════════════════════════════════ -->
+  <section class="slide bg-dark" data-script="Thank you for watching this educational video on citizenship, rights, and the state. Remember: democracy does not run on its own. It runs on you. Stay informed, stay engaged, and be the citizen your nation needs.">
+    <div class="globe" style="font-size:80px;">🇮🇩</div>
+    <h1 style="font-size:clamp(28px,5vw,56px);">Terima Kasih<br><span style="font-size:0.55em; font-weight:300; color:rgba(255,255,255,.65);">Thank You</span></h1>
+    <div class="gold-line"></div>
+    <p class="lead" style="margin-bottom:28px;">PKn Educational Video — Citizenship, Rights &amp; the State</p>
+    <div class="pills">
+      <span class="pill">Nusa Putra University</span>
+      <span class="pill">Civil Engineering</span>
+      <span class="pill">2025/2026</span>
+    </div>
+    <p style="margin-top:32px; font-size:13px; opacity:.45; font-family:'JetBrains Mono',monospace;">Press ← → or use buttons to navigate · Click 📝 for narration script</p>
+  </section>
+
+</div><!-- /stage -->
+
+<!-- ── SCRIPT PANEL ── -->
+<div id="script-panel">
+  <strong>🎙 Narration Script</strong>
+  <span id="script-text"></span>
+</div>
+
+<!-- ── CONTROLS ── -->
+<div id="controls">
+  <button onclick="prev()" title="Previous">←</button>
+  <span id="slide-counter">1 / 13</span>
+  <button onclick="next()" title="Next">→</button>
+  <button id="script-toggle" onclick="toggleScript()" title="Show narration">📝</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const total  = slides.length;
+  let current  = 0;
+  let scriptVisible = false;
+
+  function show(idx) {
+    slides[current].classList.remove('active');
+    slides[current].classList.add('exit');
+    setTimeout(() => slides[current].classList.remove('exit'), 650);
+    current = (idx + total) % total;
+    slides[current].classList.add('active');
+    document.getElementById('slide-counter').textContent = `${current+1} / ${total}`;
+    document.getElementById('progress').style.width = `${((current+1)/total)*100}%`;
+    document.getElementById('script-text').textContent = slides[current].dataset.script || '';
+  }
+
+  function next() { show(current + 1); }
+  function prev() { show(current - 1); }
+
+  function toggleScript() {
+    scriptVisible = !scriptVisible;
+    document.getElementById('script-panel').style.display = scriptVisible ? 'block' : 'none';
+  }
+
+  // Init
+  document.getElementById('progress').style.width = `${(1/total)*100}%`;
+  document.getElementById('script-text').textContent = slides[0].dataset.script || '';
+
+  // Keyboard
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') next();
+    if (e.key === 'ArrowLeft')  prev();
+    if (e.key === 's' || e.key === 'S') toggleScript();
+  });
+
+  // Touch swipe
+  let tx = 0;
+  document.addEventListener('touchstart', e => { tx = e.changedTouches[0].screenX; });
+  document.addEventListener('touchend',   e => {
+    const dx = e.changedTouches[0].screenX - tx;
+    if (dx < -50) next();
+    if (dx >  50) prev();
+  });
+</script>
+
+</body>
+</html>
